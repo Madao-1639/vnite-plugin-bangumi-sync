@@ -1,0 +1,153 @@
+{
+  "id": "vnite-plugin-bangumi-sync",
+  "name": "Bangumi 同步",
+  "version": "1.0.2",
+  "description": "将 Vnite 游戏游玩状态与评分同步到 Bangumi (bgm.tv) 个人收藏，支持单向推送、单向拉取或双向同步，自动识别关联条目 ID。",
+  "author": "Madao-1639",
+  "license": "MIT",
+  "homepage": "https://github.com/Madao-1639/vnite-plugin-bangumi-sync",
+  "repo": {
+    "owner": "Madao-1639",
+    "name": "vnite-plugin-bangumi-sync"
+  },
+  "vniteVersion": "4.0.0",
+  "main": "index.js",
+  "category": "common",
+  "keywords": [
+    "bangumi",
+    "bgm",
+    "sync",
+    "collection"
+  ],
+  "configuration": [
+    {
+      "id": "enabled",
+      "title": "启用 Bangumi 同步",
+      "description": "开启后将按设定方向与时机自动同步 Bangumi 收藏状态与评分。",
+      "type": "boolean",
+      "default": false,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "accessToken",
+      "title": "Bangumi 个人 Access Token",
+      "description": "仅存本机数据库。请到 https://next.bgm.tv/demo/access-token 生成，勾选 read:collection、write:collection、read:user。",
+      "type": "string",
+      "default": "",
+      "controlOptions": {
+        "controlType": "input",
+        "inputType": "password",
+        "placeholder": "粘贴你的 Bangumi 个人 Access Token"
+      }
+    },
+    {
+      "id": "direction",
+      "title": "同步方向",
+      "description": "推荐先用「仅推送 (Vnite → Bangumi)」验证无误后再按需切换双向同步。",
+      "type": "select",
+      "default": "push",
+      "options": [
+        {
+          "label": "仅推送 (Vnite → Bangumi)",
+          "value": "push"
+        },
+        {
+          "label": "仅拉取 (Bangumi → Vnite)",
+          "value": "pull"
+        },
+        {
+          "label": "双向同步 (Vnite ↔ Bangumi)",
+          "value": "both"
+        }
+      ],
+      "controlOptions": {
+        "controlType": "select"
+      }
+    },
+    {
+      "id": "syncScore",
+      "title": "同步评分",
+      "description": "将 Vnite 评分 (0~10) 四舍五入为整数 (1~10) 与 Bangumi 同步；未评分 (-1/0) 不覆盖已有评分。",
+      "type": "boolean",
+      "default": true,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "syncUnplayed",
+      "title": "推送「未开始」游戏到 Bangumi「想玩」",
+      "description": "关闭时仅推送游玩中/部分通关/已完成/多周目/搁置的游戏，避免把大量未开坑库存全标成想玩。",
+      "type": "boolean",
+      "default": false,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "autoBindSubjectId",
+      "title": "自动搜索补全缺失的 Bangumi 链接",
+      "description": "当游戏未关联 bgm.tv 链接时，按原名或中文名精确匹配 Bangumi 游戏条目并写入关联站点。",
+      "type": "boolean",
+      "default": false,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "autoBindOnImport",
+      "title": "导入游戏时自动关联 Bangumi 链接",
+      "description": "新游戏导入后若缺少 bgm.tv 链接，自动按原名或中文名精确搜索并补全关联站点。",
+      "type": "boolean",
+      "default": false,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "syncOnGameStop",
+      "title": "退出游戏后自动同步该游戏",
+      "description": "结束游玩后自动推送该游戏的最新状态与评分到 Bangumi。",
+      "type": "boolean",
+      "default": true,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "syncIntervalMinutes",
+      "title": "后台定时同步间隔（分钟）",
+      "description": "设为 0 表示关闭后台定时同步。",
+      "type": "number",
+      "default": 30,
+      "controlOptions": {
+        "controlType": "input",
+        "min": 0,
+        "max": 1440,
+        "step": 5
+      }
+    },
+    {
+      "id": "syncNow",
+      "title": "立即手动同步一次",
+      "description": "打开此开关后数秒内执行一次全库 Bangumi 同步，完成后开关自动复位。",
+      "type": "boolean",
+      "default": false,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "openLogViewer",
+      "title": "查看同步日志",
+      "description": "打开此开关将弹出独立日志查看器窗口（支持实时查看、按级别筛选、搜索、复制与定位 .log 文件），开关会自动复原。",
+      "type": "boolean",
+      "default": false,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    }
+  ]
+}
