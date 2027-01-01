@@ -1,7 +1,7 @@
 {
   "id": "vnite-plugin-bangumi-sync",
   "name": "Bangumi 同步",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "将 Vnite 游戏游玩状态与评分同步到 Bangumi (bgm.tv) 个人收藏，支持单向推送、单向拉取或双向同步，自动识别关联条目 ID。",
   "author": "Madao-1639",
   "license": "MIT",
